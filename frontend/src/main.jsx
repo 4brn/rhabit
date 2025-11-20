@@ -1,12 +1,19 @@
 // Remove StrictMode after development
-
-import { createRoot } from 'react-dom/client';
 import { StrictMode } from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter, Routes, Route } from 'react-router';
 import './style.css';
-import App from './App';
 
-createRoot(document.getElementById('root')).render(
+import HomePage from './pages/HomePage';
+
+const root = document.getElementById('root');
+
+ReactDOM.createRoot(root).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+      </Routes>
+    </BrowserRouter>
   </StrictMode>,
 );
