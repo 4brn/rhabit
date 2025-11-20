@@ -1,16 +1,72 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Tech stack
 
-Currently, two official plugins are available:
+- Vite
+- React
+- JavaScript
+- TailwindCSS
+- DaisyUI
+- Dexie
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Development environment setup
 
-## React Compiler
+1. Go to the frontend folder
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  `cd frontend`
+  
+1. Install dependencies
 
-## Expanding the ESLint configuration
+  `npm install`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Start the development server
+
+  `npm run dev`
+
+1. Open http://localhost:5173/ in the browser
+
+## Project structure 
+
+```txt
+frontend/
+ ├─ public/          # Static files/images/logos
+ ├─ src/
+ │  ├─ lib/          # Helper functions (database comunitaion, calculations, ...)
+ │  ├─ pages/        # Pages 
+ │  ├─ components/   # Reusable UI components 
+ │  ├─ App.jsx       # Root component
+ │  ├─ main.jsx      # React entry point
+ │  └─ index.css     # Global styles
+ ├─ package.json     # Dependencies + Scripts
+ └─ vite.config.js   # Vite configuration
+ ```
+
+## Commands
+
+- Run devevelopment server
+  `npm run dev`
+- Install packages/dependencies	
+  `npm install something`
+- Build for production
+  `npm run build`
+- Preview production build	
+  `npm run preview`
+
+## Git workflow
+
+- DO NOT push to main
+- Separate branch for every feature
+
+### Push a new branch to gitlab
+1. Create a local branch
+  `git branch <branch-name>`
+1. Switch to branch
+  `git switch <branch-name>`
+1. Make changes
+1. Commit changes 
+  ```shell
+  git add -A
+  git commit -m "commit message"
+  ```
+1. Push local branch to remote
+  `git push -u origin <branch-name>`

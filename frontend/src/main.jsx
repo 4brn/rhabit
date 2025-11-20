@@ -1,19 +1,12 @@
-import { createRoot } from 'react-dom/client'
+// Remove StrictMode after development
 
-const myelement = (
-  <table>
-    <tr>
-      <th>Name</th>
-    </tr>
-    <tr>
-      <td>John</td>
-    </tr>
-    <tr>
-      <td>Elsa</td>
-    </tr>
-  </table>
-);
+import { createRoot } from 'react-dom/client';
+import { StrictMode } from 'react';
+import './style.css';
+import App from './App';
+
 createRoot(document.getElementById('root')).render(
-  myelement
-)
-
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

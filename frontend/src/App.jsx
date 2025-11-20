@@ -1,9 +1,12 @@
-function App() {
-  return (
-    <div>
-      <h1>Sef-discipline App.</h1>
-    </div>
-  )
-}
+import ThemeControler from './components/ThemeControler';
 
-export default App
+export default function App() {
+  return (
+    <>
+      <div>
+        <h1>Rhabit</h1>
+        <ThemeControler />
+      </div>
+    </>
+  );
+}
