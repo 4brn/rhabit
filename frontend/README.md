@@ -13,17 +13,23 @@
 
 1. Go to the frontend folder
 
-  `cd frontend`
+  ```shell
+  cd frontend
+  ```
   
-1. Install dependencies
+2. Install dependencies
 
-  `npm install`
+  ```shell
+  npm install
+  ```
 
-1. Start the development server
+3. Start the development server
 
-  `npm run dev`
+  ```shell
+  npm run dev
+  ```    
 
-1. Open http://localhost:5173/ in the browser
+4. Open `http://localhost:5173/` in the browser
 
 ## Project structure 
 
@@ -44,13 +50,28 @@ frontend/
 ## Commands
 
 - Run devevelopment server
-  `npm run dev`
+
+  ```shell
+  npm run dev
+  ```
+
 - Install packages/dependencies	
-  `npm install something`
+
+  ```shell
+  npm install <packages>
+  ```
+
 - Build for production
-  `npm run build`
+
+  ```shell
+  npm run build
+  ```
+
 - Preview production build	
-  `npm run preview`
+
+  ```shell
+  npm run preview
+  ```
 
 ## Git workflow
 
@@ -58,15 +79,30 @@ frontend/
 - Separate branch for every feature
 
 ### Push a new branch to gitlab
+
 1. Create a local branch
-  `git branch <branch-name>`
-1. Switch to branch
-  `git switch <branch-name>`
-1. Make changes
-1. Commit changes 
+
+  ```shell
+  git branch <branch-name>
+  ```
+
+2. Switch to branch
+
+  ```shell
+  git switch <branch-name>
+  ```
+
+3. Make changes
+
+4. Commit changes 
+
   ```shell
   git add -A
   git commit -m "commit message"
   ```
-1. Push local branch to remote
-  `git push -u origin <branch-name>`
+
+5. Push local branch to remote
+
+  ```shell
+  git push -u origin <branch-name>
+  ```
