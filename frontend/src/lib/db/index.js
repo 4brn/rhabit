@@ -10,6 +10,7 @@ import Dexie from 'dexie';
 //     id: number,
 //     name: string,
 //     counter: number
+//     color: string (hex)
 //
 //   Habits:
 //     id: number (primary key),
@@ -21,12 +22,14 @@ import Dexie from 'dexie';
 //     date: date,
 //     completed: boolean
 //
-// };
+//   Settings:
+//     theme: string
 
 export const db = new Dexie('rhabitDB');
 db.version(1).stores({
   accounts: 'uid',
-  categories: '++id, name',
+  categories: '++id, name, counter',
   habits: '++id, description, categoryId',
   entries: '++id, date, completion',
+  settings: 'theme',
 });
