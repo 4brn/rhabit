@@ -13,17 +13,17 @@ import Achievements from './pages/Achievements';
 
 const root = document.getElementById('root');
 ReactDOM.createRoot(root).render(
-  <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="dashboard" element={<DashboardLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="achievements" element={<Achievements />} />
-          <Route path="habits" element={<div>habits</div>} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  </StrictMode>,
+  // <StrictMode>
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="dashboard" element={<DashboardLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="achievements" element={<Achievements />} />
+        <Route path="habits" element={<div>habits</div>} />
+      </Route>
+    </Routes>
+  </BrowserRouter>,
+  // </StrictMode>,
 );

@@ -1,17 +1,11 @@
 import { MoonStarIcon, SunIcon } from 'lucide-react';
-import { db } from '../lib/db';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function ThemeControler() {
-  const [current, setCurrent] = useState('');
+  const isDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const [current, setCurrent] = useState(isDarkTheme ? 'dark' : 'light');
 
-  useEffect(() => {
-    db.settings.toCollection().first((item) => {
-      setCurrent(item.theme);
-    });
-  }, []);
-
-  const handleThemeChange = () => {
+  const handleThemeChange = async () => {
     const newTheme = current === 'dark' ? 'light' : 'dark';
     setCurrent(newTheme);
   };
@@ -21,10 +15,10 @@ export default function ThemeControler() {
       <input
         type="checkbox"
         className="theme-controller"
-        value="dark"
+        value={current === 'dark' ? 'dark' : 'light'}
         onInput={handleThemeChange}
       />
-      {current === 'dark' ? <SunIcon /> : <MoonStarIcon />}
+      {current === 'dark' ? <MoonStarIcon /> : <SunIcon />}
     </label>
   );
 }

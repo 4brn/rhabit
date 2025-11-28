@@ -25,11 +25,12 @@ import Dexie from 'dexie';
 //   Settings:
 //     theme: string
 
+// export const db = new Dexie('rhabitDB');
+
 export const db = new Dexie('rhabitDB');
 db.version(1).stores({
-  accounts: 'uid',
+  accounts: 'uid, name',
   categories: '++id, name, counter',
   habits: '++id, description, categoryId',
   entries: '++id, date, completion',
-  settings: 'theme',
 });
