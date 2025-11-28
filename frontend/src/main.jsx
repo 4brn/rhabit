@@ -10,20 +10,33 @@ import Home from './pages/Home';
 import Dashboard from './pages/Dashboard';
 import Settings from './pages/Settings';
 import Achievements from './pages/Achievements';
+import Habits from './pages/Habits';
+import Tasks from './pages/Tasks';
+
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
 
 const root = document.getElementById('root');
 ReactDOM.createRoot(root).render(
   // <StrictMode>
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="dashboard" element={<DashboardLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path="settings" element={<Settings />} />
-        <Route path="achievements" element={<Achievements />} />
-        <Route path="habits" element={<div>habits</div>} />
-      </Route>
-    </Routes>
-  </BrowserRouter>,
+  <AuthProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="dashboard" element={<DashboardLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="achievements" element={<Achievements />} />
+            <Route path="habits" element={<Habits />} />
+            <Route path="habits/create" element={<Tasks />} />
+          </Route>
+        </Route>
+
+      </Routes>
+    </BrowserRouter>
+  </AuthProvider>,
   // </StrictMode>,
 );

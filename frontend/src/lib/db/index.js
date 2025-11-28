@@ -34,3 +34,11 @@ db.version(1).stores({
   habits: '++id, description, categoryId',
   entries: '++id, date, completion',
 });
+
+db.version(2).stores({
+  accounts: 'uid, &username, password, name',
+});
+
+db.version(3).stores({
+  entries: '++id, habitId, date, [habitId+date]',
+});
