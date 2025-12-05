@@ -40,10 +40,10 @@ export default function NavBar() {
             </div>
             <ul tabIndex={0} className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52">
               <li>
-                <a className="justify-between">
-                  {user.name}
-                  <span className="badge">New</span>
-                </a>
+                <Link to="/dashboard/profile" className="justify-between">
+                Profile 
+                <span className="badge">New</span>
+                </Link>
               </li>
               <li><a>Settings</a></li>
               <li><a onClick={handleLogout}><LogOut className="w-4 h-4" /> Logout</a></li>

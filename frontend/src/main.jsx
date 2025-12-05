@@ -12,6 +12,7 @@ import Settings from './pages/Settings';
 import Achievements from './pages/Achievements';
 import Habits from './pages/Habits';
 import Tasks from './pages/Tasks';
+import Profile from './pages/Profile';
 
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -32,6 +33,7 @@ ReactDOM.createRoot(root).render(
             <Route path="achievements" element={<Achievements />} />
             <Route path="habits" element={<Habits />} />
             <Route path="habits/create" element={<Tasks />} />
+            <Route path="profile" element={<Profile />} />
             <Route path="habits/edit/:id" element={<Tasks />} />
           </Route>
         </Route>
