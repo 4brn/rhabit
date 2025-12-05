@@ -34,6 +34,7 @@ ReactDOM.createRoot(root).render(
             <Route path="habits" element={<Habits />} />
             <Route path="habits/create" element={<Tasks />} />
             <Route path="profile" element={<Profile />} />
+            <Route path="habits/edit/:id" element={<Tasks />} />
           </Route>
         </Route>
 
