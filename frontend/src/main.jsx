@@ -32,6 +32,7 @@ ReactDOM.createRoot(root).render(
             <Route path="achievements" element={<Achievements />} />
             <Route path="habits" element={<Habits />} />
             <Route path="habits/create" element={<Tasks />} />
+            <Route path="habits/edit/:id" element={<Tasks />} />
           </Route>
         </Route>
 

@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../lib/db';
-import { createHabit } from '../lib/db/habits';
-import { generateCategories } from '../lib/db/categories';
-import { useNavigate } from 'react-router';
-import { Plus, Check } from 'lucide-react';
+import { createHabit, getHabit, updateHabit } from '../lib/db/habits';
+import { generateCategories, deleteAllCategories } from '../lib/db/categories';
+import { useNavigate, useParams } from 'react-router';
+import { Plus, Check, Save } from 'lucide-react';
 
 export default function Tasks() {
     const categories = useLiveQuery(() => db.categories.toArray());
@@ -12,17 +12,58 @@ export default function Tasks() {
     const [description, setDescription] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const { id } = useParams();
+    const isEditMode = !!id;
 
     useEffect(() => {
-        // Auto-generate categories if empty
+        // Auto-generate categories if empty or mismatched
         const checkCategories = async () => {
-            const count = await db.categories.count();
-            if (count === 0) {
+            const currentCats = await db.categories.toArray();
+            // Check if we have the new "Work" category. If not, we likely have old data.
+            const hasNewData = currentCats.some(c => c.title === 'Work');
+
+            if (currentCats.length === 0 || !hasNewData) {
+                if (currentCats.length > 0) {
+                    await deleteAllCategories();
+                }
                 await generateCategories();
             }
         };
         checkCategories();
-    }, []);
+
+        if (isEditMode) {
+            const fetchHabit = async () => {
+                try {
+                    const habit = await getHabit(id);
+                    if (habit) {
+                        setDescription(habit.description);
+                        // We need to wait for categories to be loaded, but useLiveQuery might not be ready instantly.
+                        // However, since categories fetches from db, we can just find it from the list if available.
+                        // Ideally we depend on categories being loaded.
+                    } else {
+                        setError('Habit not found');
+                    }
+                } catch (err) {
+                    setError('Failed to fetch habit details');
+                }
+            };
+            fetchHabit();
+        }
+    }, [isEditMode, id]);
+
+    // Update selected category when categories are loaded and we have a habit to edit
+    useEffect(() => {
+        const setCategoryForEdit = async () => {
+            if (isEditMode && categories && !selectedCategory) {
+                const habit = await getHabit(id);
+                if (habit) {
+                    const cat = categories.find(c => c.id === habit.categoryId);
+                    if (cat) setSelectedCategory(cat);
+                }
+            }
+        }
+        setCategoryForEdit();
+    }, [categories, isEditMode, id, selectedCategory]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -39,27 +80,28 @@ export default function Tasks() {
         }
 
         try {
-            await createHabit(description, selectedCategory.id);
-            navigate('/dashboard/habits'); // Redirect to habits list (or stay here?)
-            // For now, let's clear the form or redirect. User asked to "create the habit".
-            // Let's redirect to dashboard or show success.
-            // The request said "create the habit (tasks)", implies a list might exist or just creation.
-            // I'll redirect to dashboard for now as the "habits" list page isn't fully defined yet other than this creation page.
-            // Wait, the request says "Crea la página de habitos (Tasks.jsx)...".
-            // And "En dashboard añade un "widget" donde clickas y te mande a la página de hábitos."
-            // So Tasks.jsx IS the page.
+            if (isEditMode) {
+                await updateHabit(id, {
+                    description,
+                    categoryId: selectedCategory.id
+                });
+                alert('Habit updated successfully!');
+            } else {
+                await createHabit(description, selectedCategory.id);
+                alert('Habit created successfully!');
+            }
+            navigate('/dashboard/habits');
             setDescription('');
             setSelectedCategory(null);
-            alert('Habit created successfully!');
         } catch (err) {
             console.error(err);
-            setError('Failed to create habit.');
+            setError(isEditMode ? 'Failed to update habit.' : 'Failed to create habit.');
         }
     };
 
     return (
         <div className="container mx-auto max-w-2xl p-4">
-            <h1 className="text-3xl font-bold mb-6">Create New Habit</h1>
+            <h1 className="text-3xl font-bold mb-6">{isEditMode ? 'Edit Habit' : 'Create New Habit'}</h1>
 
             <div className="card bg-base-100 shadow-xl">
                 <div className="card-body">
@@ -114,8 +156,8 @@ export default function Tasks() {
                             onClick={handleSubmit}
                             disabled={!selectedCategory || !description}
                         >
-                            <Plus className="w-4 h-4 mr-2" />
-                            Create Habit
+                            {isEditMode ? <Save className="w-4 h-4 mr-2" /> : <Plus className="w-4 h-4 mr-2" />}
+                            {isEditMode ? 'Save Changes' : 'Create Habit'}
                         </button>
                     </div>
 

@@ -1,6 +1,6 @@
 import { db } from '.';
 
-const categories = ['knowledge', 'fitness', 'health', 'personal', 'social'];
+const categories = ['Work', 'Mental', 'Physical', 'Personal', 'Health', 'Social'];
 
 /**
  * Creates a Category
