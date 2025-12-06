@@ -1,6 +1,7 @@
-import work from '../../public/WorkingBunny.png';
-import knowledge from '../../public/knowledge_bunny.png';
-import fitness from '../../public/fitness_bunny.png';
+import work from '/WorkingBunny.png';
+import knowledge from '/knowledge_bunny.png';
+import fitness from '/fitness_bunny.png';
+import health from '/health_bunny.png';
 
 function Badge({ image, name, counter }) {
   return (
@@ -51,6 +52,7 @@ export default function Achievements() {
           <Badge name="Work" counter={30} image={work} />
           <Badge name="Knowledge" counter={40} image={knowledge} />
           <Badge name="Fitness" counter={67} image={fitness} />
+          <Badge name="Health" counter={20} image={health} />
         </div>
       </div>
     </>
